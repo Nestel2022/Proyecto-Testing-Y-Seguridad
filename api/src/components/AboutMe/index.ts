@@ -12,9 +12,13 @@ import { NextFunction, Request, Response } from 'express';
  */
 export async function findAll(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
-    const aboutMeArray: IAboutMeModel = await AboutMeService.findAll();
+    const aboutMeArray: IAboutMeModel | null = await AboutMeService.findAll();
 
-    res.status(200).json(aboutMeArray);
+    if (aboutMeArray) {
+      res.status(200).json(aboutMeArray);
+    } else {
+      res.status(404).json({ message: 'No profile found' });
+    }
   } catch (error) {
     next(new HttpError(error.message.status, error.message));
   }

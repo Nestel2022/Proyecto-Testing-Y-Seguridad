@@ -1,6 +1,10 @@
 // Importar matchers de @testing-library/jest-dom
 require('@testing-library/jest-dom');
 
+// Importar React para el entorno de tests
+const React = require('react');
+global.React = React;
+
 // Configuración global para todos los tests
 global.console = {
   ...console,

@@ -206,6 +206,7 @@ describe('Auth Utilities', () => {
     });
 
     it('should return true for token that is valid for 1ms', () => {
+      jest.useFakeTimers();
       const now = Date.now();
       const token = {
         accessToken: 'almost.expired.token',
@@ -216,6 +217,7 @@ describe('Auth Utilities', () => {
       localStorage.setItem(tokenKey, JSON.stringify(token));
 
       expect(isTokenActive()).toBe(true);
+      jest.useRealTimers();
     });
 
     it('should handle malformed token JSON', () => {

@@ -2,15 +2,19 @@ import { createContext, ReactNode, useCallback, useState } from 'react';
 import { Project } from '../model/project';
 
 type ProjectcontextType = {
-  project: Project | undefined;
+  projects: Project[];
+  loading: boolean;
   addProject: (newProject: Project) => void;
-  removeProject: () => void;
+  deleteProject: (id: string) => void;
+  updateProject: (id: string, updatedProject: Partial<Project>) => void;
 };
 
 const ProjectContext = createContext<ProjectcontextType>({
-  project: undefined,
+  projects: [],
+  loading: false,
   addProject: () => {},
-  removeProject: () => {}
+  deleteProject: (id: string) => {},
+  updateProject: (id: string, updatedProject: Partial<Project>) => {}
 });
 
 interface Props {
@@ -18,22 +22,32 @@ interface Props {
 }
 
 export function ProjectProvider({ children }: Props) {
-  const [project, setProject] = useState<Project | undefined>(undefined);
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [loading, setLoading] = useState<boolean>(false);
 
   const addProject = useCallback(
     (newProject: Project) => {
-      setProject(newProject);
+      setProjects(prev => [...prev, newProject]);
     },
-    [setProject]
+    []
   );
 
-  const removeProject = useCallback(() => {
-    setProject(undefined);
-  }, [setProject]);
+  const deleteProject = useCallback(
+    (id: string) => {
+      setProjects(prev => prev.filter(p => p._id !== id));
+    },
+    []
+  );
 
+  const updateProject = useCallback(
+    (id: string, updatedProject: Partial<Project>) => {
+      setProjects(prev => prev.map(p => p._id === id ? { ...p, ...updatedProject } : p));
+    },
+    []
+  );
 
   return (
-    <ProjectContext.Provider value={{ project, addProject, removeProject }}>
+    <ProjectContext.Provider value={{ projects, loading, addProject, deleteProject, updateProject }}>
       {children}
     </ProjectContext.Provider>
   );

@@ -26,7 +26,7 @@ dev-delete-data:
 
 .PHONY: mongo-start
 mongo-start:
-	cd scripts && ./mongostart.sh
+	cd api && docker-compose up -d
 
 .PHONY: mongo-export
 mongo-export:

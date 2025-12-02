@@ -8,8 +8,8 @@ type FetchDataResult<T> = {
   reload: () => void;
 };
 
-export default function useFetchData<T>(fetchFunction: () => Promise<T>): FetchDataResult<T> {
-  const [data, setData] = useState<T | null>(null);
+export default function useFetchData<T>(fetchFunction: () => Promise<T>, initialData: T | null = null): FetchDataResult<T> {
+  const [data, setData] = useState<T | null>(initialData);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<Error | GenericError | null>(null);
   const [reloadCount, setReloadCount] = useState<number>(0);

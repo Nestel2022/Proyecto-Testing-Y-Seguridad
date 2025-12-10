@@ -1,7 +1,7 @@
 [
-    {
-        "email": "lucasfernandezaragon@gmail.com",
-        "password": "$2b$10$JPu9IXwoLajqFiFFUTpE8OSC1RSK/XNb0n1hsx4ap7cghyo/YYDka",
-        "tokens": []
-    }
+        {
+                "email": "user@gmail.com",
+                "password": "$2b$10$KrA07/xTrQ9Kib5fH1B9j.e1Ba5tblwoDBwfpsgjVF6YrammsiRnm",
+                "tokens": []
+        }
 ]

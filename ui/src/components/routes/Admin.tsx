@@ -23,7 +23,8 @@ const Admin = () => {
   const navigate = useNavigate();
   const apiClient = useMemo(() => createApiClient(), []);
   const { createOrUpdate, status, error } = useCreateOrUpdate(apiClient.createOrUpdateProject);
-  const { project, removeProject } = useProject();
+  const { projects } = useProject();
+  const project = projects?.[0];
 
   const [projectInput, setProjectInput] = useState<Partial<Project>>(project || emptyProjectInput);
 
@@ -38,13 +39,9 @@ const Admin = () => {
 
   useEffect(() => {
     if (status === 'success') {
-      removeProject();
       navigate('/dashboard');
     }
-    return () => {
-      removeProject();
-    };
-  }, [status, removeProject, navigate]);
+  }, [status, navigate]);
 
   async function postProject(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -67,7 +64,6 @@ const Admin = () => {
   }
 
   function onReset() {
-    removeProject();
     setProjectInput(emptyProjectInput);
   }
 

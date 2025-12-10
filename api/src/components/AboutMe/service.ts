@@ -19,7 +19,7 @@ const AboutMeService: IAboutMeService = {
       if (result.length > 0) {
         return result[0];
       } else {
-        throw new Error('empty search');
+        return null;
       }
     } catch (error) {
       throw new Error(error.message);

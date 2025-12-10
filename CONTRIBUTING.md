@@ -7,7 +7,7 @@ Contributing explica como configurar los requerimientos del projecto
 Antes de desarrollar, es necesario tener instalado:
 
 * [NodeJS y NPM](https://nodejs.org/)
-* [MongoDB](https://www.mongodb.com)
+* [Docker](https://www.docker.com/) (para ejecutar MongoDB en un contenedor)
   
 ## Ejecución
 
@@ -63,12 +63,11 @@ Para la ejecución, usamos un **Makefile** con las instrucciones para las dos in
 1. Instalar las dependencias con `make install-dependencies`
 
 2. Para añadir la información a la bbdd:
-   1. **linux** o **macOS**: Ejecuta `make dev-bbdd-start-populate`
-   2. **Windows**: Inicia primero **mongoDB** y luego ejectua `make dev-populate-data`
+   1. Ejecuta `make dev-bbdd-start-populate` (funciona en todos los sistemas operativos con Docker)
 
 3. Para ejecutar la app:
    1. **linux** o **macOS**: ejecuta `make dev-start`
-   2. **Windows**: Inicia primero **mongoDB** y luego ejectua `make dev-api` en una consola y en otra `make dev-ui`
+   2. **Windows**: ejecuta `make dev-start` (asegúrate de que Docker esté corriendo)
 
 4. La contraseña actual es **patata** que corresponde con el hash de bcrypt `$2b$10$YZ1W1tjiKP3g4j8mGzJAhelx0nlQ4otJIefWXGco8.bk6SOxaunhy`, para cambiar esta contraseña ejecuta `make generate-password -e USERNAME=[CORREO] -e PASS=[CONTRASEÑA]`
 
